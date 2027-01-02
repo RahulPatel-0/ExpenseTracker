@@ -1,7 +1,6 @@
 ﻿using Application.Entities;
 using Application.Interfaces.Services;
 using Application.Settings;
-using FluentValidation;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;

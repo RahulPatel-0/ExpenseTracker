@@ -10,7 +10,7 @@ namespace ExpenseTrackerAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CategoryControllerr(ICategoryService service,
+    public class CategoryController(ICategoryService service,
        IValidator<CreateCategoryRequest> createvalidator,
        IValidator<UpdateCategoryRequest> updateValidator
         
@@ -20,7 +20,7 @@ namespace ExpenseTrackerAPI.Controllers
         public async Task<IActionResult> Create([FromBody] CreateCategoryRequest request)
         {
             var validationResult=await createvalidator.ValidateAsync(request);
-            if (validationResult.IsValid)
+            if (!validationResult.IsValid)
             {
                 foreach (var error in validationResult.Errors)
                     ModelState.AddModelError(error.PropertyName, error.ErrorMessage);
