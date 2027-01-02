@@ -11,4 +11,11 @@ namespace Application.Entities
         public string Name { get; set; }
         public DateTime CreatedDate { get; set; }
     }
+    public class CategorySummaryItem
+    {
+        public int CategoryId { get; set; }
+        public string CategoryName { get; set; } = string.Empty;
+        public decimal TotalAmount { get; set; }
+        public int ExpenseCount { get; set; }
+    }
 }
